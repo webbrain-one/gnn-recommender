@@ -1,3 +1,5 @@
+
+
 # gnn-playlist
 
 We will use Neural Graph Collaborative Filtering to learn the embeddings for playlists and songs listed in the Spotify Million Playlist Dataset. I plan to use a [LightGCN](https://arxiv.org/pdf/2002.02126.pdf) architecture to power a Graph Convolution Network for Recommendation. Our goal is to recommend which songs to add to a playlist and so we use recall@k or proportion of relevant songs in top k recommendations as our final performance metric.
@@ -15,4 +17,12 @@ Download the [Spotify Million Playlist Dataset](https://www.aicrowd.com/challeng
 ```
 # This creates a data_object.pt, graph_info.json, playlist_info.json and song_info.json file in /data.
 $ python3 preprocessing.py N K
+```
+
+# training
+
+After preprocessing the dataset, run the training script to optimize the LightGCN model and compute recall@k on the validation and test sets. Default hyperparameters (epochs, batch size, embedding dimension, etc.) are set at the top of `main.py` and can be adjusted as needed.
+
+```
+$ python3 main.py
 ```
